@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -146,7 +147,9 @@ textarea { min-height: 70px; resize: vertical; }
     </div>
     <button class="btn-save" style="margin-bottom:0.5rem;" onclick="toggleSummary()">📋 סיכום יומי</button>
     <div class="summary-box" id="summary-box"></div>
-    <button class="btn-secondary" style="margin-bottom:1rem;" onclick="exportCSV()">📤 ייצא CSV לאקסל</button>
+    <button class="btn-secondary" style="margin-bottom:0.5rem;" onclick="exportCSV()">📤 ייצא CSV לאקסל</button>
+    <button class="btn-secondary" style="margin-bottom:1rem;background:#1565C0;" onclick="document.getElementById('import-csv').click()">📥 ייבא CSV</button>
+    <input type="file" id="import-csv" accept=".csv" style="display:none;" onchange="importCSV(this)">
     <div id="records-list"><div class="empty">אין רישומים עדיין.</div></div>
     <div style="height:1.5rem;"></div>
   </div>
@@ -220,14 +223,17 @@ function saveState() { try { localStorage.setItem('pitaya_v4',JSON.stringify(sta
 // מזג אוויר - שירות פתוח Open-Meteo לאזור בצת (33.04, 35.12)
 function loadWeather() {
   var box = document.getElementById('weather-box');
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=33.04&longitude=35.12&current=temperature_2m,relative_humidity_2m,et0_fao_evapotranspiration&timezone=Asia%2FJerusalem&forecast_days=1')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=33.04&longitude=35.12&current=temperature_2m,relative_humidity_2m&daily=et0_fao_evapotranspiration&timezone=Asia%2FJerusalem&forecast_days=1')
     .then(function(r){return r.json();})
     .then(function(data){
       var c = data.current;
+      var et = (data.daily && data.daily.et0_fao_evapotranspiration && data.daily.et0_fao_evapotranspiration[0] != null)
+        ? parseFloat(data.daily.et0_fao_evapotranspiration[0]).toFixed(1) + ' מ"מ'
+        : '<input type="number" id="et-manual" placeholder="הזן ידנית" step="0.1" min="0" style="width:80px;padding:4px;border:1px solid #90CAF9;border-radius:6px;font-size:14px;">';
       box.innerHTML =
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.temperature_2m)+'°</div><div class="weather-label">טמפרטורה</div></div>'+
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.relative_humidity_2m)+'%</div><div class="weather-label">לחות</div></div>'+
-        '<div class="weather-item"><div class="weather-val">'+(data.current.et0_fao_evapotranspiration||'-')+'</div><div class="weather-label">התאדות (ET)</div></div>'+
+        '<div class="weather-item"><div class="weather-val" style="font-size:15px;">'+et+'</div><div class="weather-label">התאדות ET</div></div>'+
         '<div style="font-size:11px;color:#888;width:100%;text-align:left;">📍 אזור בצת</div>';
     })
     .catch(function(){
@@ -453,6 +459,49 @@ function toggleSummary() {
   });
   box.innerHTML=html;
   box.style.display='block';
+}
+
+function importCSV(input) {
+  var file = input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var lines = e.target.result.split('\n');
+    var imported = {};
+    for (var i=1;i<lines.length;i++) {
+      var cols = lines[i].match(/"([^"]*)"/g);
+      if (!cols || cols.length < 10) continue;
+      var clean = cols.map(function(c){return c.replace(/"/g,'');});
+      var date=clean[0], ph=clean[1], temp=clean[2], fertType=clean[3], fertFormula=clean[4];
+      var taktNum=clean[5], taktName=clean[6], taktSize=clean[7], taktWater=clean[8], taktEC=clean[9], taktDose=clean[10];
+      var notes=clean[11]||'', actions=clean[12]||'';
+      var key = date+'_'+ph;
+      if (!imported[key]) {
+        imported[key] = {
+          id: Date.now()+Math.random(),
+          date:date, ph:ph, temp:temp, fertType:fertType, fertFormula:fertFormula,
+          notes:notes, actions:actions, takts:[], totalWater:0
+        };
+      }
+      imported[key].takts.push({num:parseInt(taktNum)||1,name:taktName,size:taktSize,water:taktWater,ec:taktEC,dose:taktDose});
+      imported[key].totalWater += parseFloat(taktWater)||0;
+    }
+    var newRecords = Object.values(imported).map(function(r){
+      r.totalWater = r.totalWater.toFixed(1);
+      r.takts.sort(function(a,b){return a.num-b.num;});
+      return r;
+    });
+    // מיזוג עם נתונים קיימים - מניעת כפילויות לפי תאריך
+    var existingDates = state.records.map(function(r){return r.date;});
+    var toAdd = newRecords.filter(function(r){return existingDates.indexOf(r.date)<0;});
+    state.records = state.records.concat(toAdd);
+    state.records.sort(function(a,b){return b.date.localeCompare(a.date);});
+    saveState();
+    renderRecords();
+    showToast('יובאו '+toAdd.length+' רישומים ✓');
+    input.value='';
+  };
+  reader.readAsText(file, 'UTF-8');
 }
 
 function exportCSV() {
