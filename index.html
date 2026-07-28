@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -92,6 +91,23 @@ textarea { min-height: 70px; resize: vertical; }
     <!-- מזג אוויר -->
     <div class="weather-box" id="weather-box">
       <span class="weather-loading" id="weather-loading">⏳ טוען נתוני מזג אוויר...</span>
+    </div>
+    <div class="section" style="background:#FFF8E1;border-color:#FFE082;">
+      <div class="section-title" style="color:#E65100;">🌸 שלב גידול ו-ET פיטאיה</div>
+      <div class="fields">
+        <div class="field">
+          <label>שלב גידול נוכחי</label>
+          <select id="growth-stage" onchange="updateETpitaya()">
+            <option value="0.4">צמיחה וגטטיבית (Kc=0.40)</option>
+            <option value="0.6" selected>פריחה (Kc=0.60)</option>
+            <option value="0.65">פרי (Kc=0.65)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>ET פיטאיה מחושב (מ"מ)</label>
+          <input type="text" id="et-pitaya-display" readonly style="background:#FFF8E1;font-weight:bold;color:#E65100;">
+        </div>
+      </div>
     </div>
 
     <div class="section">
@@ -222,20 +238,33 @@ function loadState() {
 function saveState() { try { localStorage.setItem('pitaya_v4',JSON.stringify(state)); } catch(e){} }
 
 // מזג אוויר - שירות פתוח Open-Meteo לאזור בצת (33.04, 35.12)
+function updateETpitaya() {
+  var kc = parseFloat((document.getElementById('growth-stage')||{}).value) || 0.6;
+  var et = window.etValue || 0;
+  var etPitaya = (et * kc).toFixed(2);
+  var el = document.getElementById('et-pitaya-display');
+  if (el) el.value = et > 0 ? etPitaya + ' מ"מ (ET×' + kc + ')' : 'ממתין ל-ET...';
+}
+
 function loadWeather() {
   var box = document.getElementById('weather-box');
   fetch('https://api.open-meteo.com/v1/forecast?latitude=33.04&longitude=35.12&current=temperature_2m,relative_humidity_2m&daily=et0_fao_evapotranspiration&timezone=Asia%2FJerusalem&forecast_days=1')
     .then(function(r){return r.json();})
     .then(function(data){
       var c = data.current;
-      var et = (data.daily && data.daily.et0_fao_evapotranspiration && data.daily.et0_fao_evapotranspiration[0] != null)
-        ? parseFloat(data.daily.et0_fao_evapotranspiration[0]).toFixed(1) + ' מ"מ'
-        : '<input type="number" id="et-manual" placeholder="הזן ידנית" step="0.1" min="0" style="width:80px;padding:4px;border:1px solid #90CAF9;border-radius:6px;font-size:14px;">';
+      var etRaw = (data.daily && data.daily.et0_fao_evapotranspiration && data.daily.et0_fao_evapotranspiration[0] != null)
+        ? parseFloat(data.daily.et0_fao_evapotranspiration[0])
+        : null;
+      window.etValue = etRaw;
+      var et = etRaw !== null
+        ? etRaw.toFixed(1) + ' מ"מ'
+        : '<input type="number" id="et-manual" placeholder="הזן ידנית" step="0.1" min="0" style="width:80px;padding:4px;border:1px solid #90CAF9;border-radius:6px;font-size:14px;" oninput="window.etValue=parseFloat(this.value)||0;updateETpitaya();">';
       box.innerHTML =
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.temperature_2m)+'°</div><div class="weather-label">טמפרטורה</div></div>'+
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.relative_humidity_2m)+'%</div><div class="weather-label">לחות</div></div>'+
         '<div class="weather-item"><div class="weather-val" style="font-size:15px;">'+et+'</div><div class="weather-label">התאדות ET</div></div>'+
         '<div style="font-size:11px;color:#888;width:100%;text-align:left;">📍 אזור בצת</div>';
+      if (etRaw !== null) updateETpitaya();
     })
     .catch(function(){
       box.innerHTML = '<span class="weather-loading">⚠️ לא ניתן לטעון מזג אוויר - בדוק חיבור לאינטרנט</span>';
