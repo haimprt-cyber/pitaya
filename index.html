@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0051)file:///C:/Users/user/Downloads/pitaya_farm_13.html -->
+<html lang="he" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#3B6D11">
@@ -18,7 +18,7 @@ body { font-family: Arial, sans-serif; background: #f0f4ec; color: #222; font-si
 .tab { flex: 1; padding: 10px 4px; border-radius: 10px; border: 1.5px solid #ccc; font-size: 13px; cursor: pointer; background: white; color: #555; text-align: center; }
 .tab.active { background: #EAF3DE; color: #3B6D11; border-color: #3B6D11; font-weight: bold; }
 .section { background: white; border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border: 1px solid #dde8d0; }
-.section-title { font-size: 14px; font-weight: bold; color: #3B6D11; margin-bottom: 12px; border-bottom: 1px solid #EAF3DE; padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.section-title { font-size: 14px; font-weight: bold; color: #3B6D11; margin-bottom: 12px; border-bottom: 1px solid #EAF3DE; padding-bottom: 8px; }
 .takt-card { background: #f4f9f0; border: 1.5px solid #b8d98a; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
 .takt-title { font-size: 15px; font-weight: bold; color: #3B6D11; margin-bottom: 10px; }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -28,6 +28,8 @@ label { font-size: 12px; color: #555; font-weight: bold; }
 input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 15px; font-family: Arial; background: white; color: #222; -webkit-appearance: none; }
 input:focus, select:focus, textarea:focus { outline: none; border-color: #3B6D11; }
 input.prefilled { background: #f4f9f0; border-color: #b8d98a; }
+input.recommended { background: #E8F5E9; border-color: #66BB6A; color: #2E7D32; font-weight: bold; }
+input[readonly] { cursor: default; }
 textarea { min-height: 70px; resize: vertical; }
 .badge-row { display: flex; gap: 6px; align-items: center; }
 .badge-row input { flex: 1; }
@@ -35,14 +37,18 @@ textarea { min-height: 70px; resize: vertical; }
 .ok { background: #EAF3DE; color: #3B6D11; }
 .low { background: #FAEEDA; color: #854F0B; }
 .high { background: #FAECE7; color: #993C1D; }
-.weather-box { background: #E3F2FD; border: 1px solid #90CAF9; border-radius: 10px; padding: 12px; margin-bottom: 1rem; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.weather-item { text-align: center; flex: 1; min-width: 60px; }
-.weather-val { font-size: 20px; font-weight: bold; color: #1565C0; }
-.weather-label { font-size: 11px; color: #555; margin-top: 2px; }
-.weather-loading { color: #888; font-size: 13px; }
-.btn-save { width: 100%; padding: 14px; background: #3B6D11; color: white; border: none; border-radius: 12px; font-size: 17px; font-weight: bold; cursor: pointer; font-family: Arial; margin-top: 6px; }
+.weather-box { background: #E3F2FD; border: 1px solid #90CAF9; border-radius: 10px; padding: 12px; margin-bottom: 1rem; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.weather-item { text-align: center; flex: 1; min-width: 55px; }
+.weather-val { font-size: 18px; font-weight: bold; color: #1565C0; }
+.weather-label { font-size: 10px; color: #555; margin-top: 2px; }
+.et-box { background: #FFF8E1; border: 1px solid #FFE082; border-radius: 10px; padding: 12px; margin-bottom: 1rem; }
+.et-box-title { font-size: 13px; font-weight: bold; color: #E65100; margin-bottom: 10px; }
+.weekly-box { background: #F3E5F5; border: 1px solid #CE93D8; border-radius: 10px; padding: 12px; margin-bottom: 1rem; }
+.weekly-box-title { font-size: 13px; font-weight: bold; color: #6A1B9A; margin-bottom: 10px; }
+.btn-save { width: 100%; padding: 13px; background: #3B6D11; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; font-family: Arial; margin-top: 6px; }
 .btn-save:active { background: #27500A; }
-.btn-secondary { width: 100%; padding: 12px; background: #555; color: white; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: Arial; margin-top: 6px; }
+.btn-secondary { width: 100%; padding: 11px; background: #555; color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; font-family: Arial; margin-top: 6px; }
+.btn-purple { width: 100%; padding: 11px; background: #6A1B9A; color: white; border: none; border-radius: 12px; font-size: 14px; font-weight: bold; cursor: pointer; font-family: Arial; margin-top: 6px; }
 .btn-sm { padding: 6px 12px; border-radius: 8px; font-size: 13px; font-family: Arial; cursor: pointer; border: none; font-weight: bold; }
 .btn-gray { background: #888; color: white; }
 .btn-red { background: #c0392b; color: white; }
@@ -50,9 +56,10 @@ textarea { min-height: 70px; resize: vertical; }
 .btn-blue { background: #1565C0; color: white; }
 .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 1rem; }
 .stat { background: white; border-radius: 10px; padding: 12px 8px; text-align: center; border: 1px solid #dde8d0; }
-.stat-val { font-size: 22px; font-weight: bold; color: #3B6D11; }
+.stat-val { font-size: 20px; font-weight: bold; color: #3B6D11; }
 .stat-label { font-size: 11px; color: #777; margin-top: 2px; }
 .record-card { background: white; border-radius: 10px; padding: 12px; margin-bottom: 8px; border: 1px solid #dde8d0; }
+.record-card.weekly { border-color: #CE93D8; background: #FDF6FF; }
 .record-meta { font-size: 12px; color: #888; margin-bottom: 6px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
 .record-takt { font-size: 13px; color: #444; padding: 4px 0; border-bottom: 1px solid #f5f5f5; }
 .record-notes { font-size: 12px; color: #777; margin-top: 6px; font-style: italic; }
@@ -76,36 +83,44 @@ textarea { min-height: 70px; resize: vertical; }
 <div class="app">
   <div class="header">
     <div class="header-title">🌵 פיטאיה - רישום שדה</div>
-    <div class="header-sub" id="today-date"></div>
+    <div class="header-sub" id="today-date">יום שלישי, 4 באוגוסט 2026</div>
   </div>
 
   <div class="tabs">
-    <div class="tab active" id="tab-btn-entry" onclick="switchTab('entry')">✏️ הזנה</div>
-    <div class="tab" id="tab-btn-log" onclick="switchTab('log')">📋 יומן</div>
-    <div class="tab" id="tab-btn-settings" onclick="switchTab('settings')">⚙️ הגדרות</div>
+    <div class="tab active" id="tab-btn-entry" onclick="switchTab(&#39;entry&#39;)">✏️ הזנה</div>
+    <div class="tab" id="tab-btn-log" onclick="switchTab(&#39;log&#39;)">📋 יומן</div>
+    <div class="tab" id="tab-btn-settings" onclick="switchTab(&#39;settings&#39;)">⚙️ הגדרות</div>
   </div>
 
   <!-- הזנה -->
   <div id="tab-entry">
 
     <!-- מזג אוויר -->
-    <div class="weather-box" id="weather-box">
-      <span class="weather-loading" id="weather-loading">⏳ טוען נתוני מזג אוויר...</span>
-    </div>
-    <div class="section" style="background:#FFF8E1;border-color:#FFE082;">
-      <div class="section-title" style="color:#E65100;">🌸 שלב גידול ו-ET פיטאיה</div>
+    <div class="weather-box" id="weather-box"><div class="weather-item"><div class="weather-val">29°</div><div class="weather-label">טמפרטורה</div></div><div class="weather-item"><div class="weather-val">66%</div><div class="weather-label">לחות</div></div><div class="weather-item"><div class="weather-val" style="font-size:15px;">5.3 מ"מ</div><div class="weather-label">ET מ"מ</div></div><div class="weather-item"><div class="weather-val" style="font-size:15px;">680</div><div class="weather-label">קרינה W/m²</div></div><div style="font-size:10px;color:#888;width:100%;">📍 אזור בצת</div></div>
+
+    <!-- ET פיטאיה -->
+    <div class="et-box">
+      <div class="et-box-title">🌸 ET פיטאיה</div>
       <div class="fields">
         <div class="field">
-          <label>שלב גידול נוכחי</label>
+          <label>שלב גידול</label>
           <select id="growth-stage" onchange="updateETpitaya()">
-            <option value="0.4">צמיחה וגטטיבית (Kc=0.40)</option>
-            <option value="0.6" selected>פריחה (Kc=0.60)</option>
+            <option value="0.4">צמיחה (Kc=0.40)</option>
+            <option value="0.6" selected="">פריחה (Kc=0.60)</option>
             <option value="0.65">פרי (Kc=0.65)</option>
           </select>
         </div>
         <div class="field">
+          <label>Kc ידני (שנה אם צריך)</label>
+          <input type="number" id="kc-manual" placeholder="0.60" min="0.1" max="1.5" step="0.05" oninput="updateETpitaya()">
+        </div>
+        <div class="field">
+          <label>ET יומי ידני (אם חסר)</label>
+          <input type="number" id="et-manual-input" placeholder="מ&quot;מ" step="0.1" min="0" oninput="window.etManual=parseFloat(this.value)||0;updateETpitaya();">
+        </div>
+        <div class="field">
           <label>ET פיטאיה מחושב (מ"מ)</label>
-          <input type="text" id="et-pitaya-display" readonly style="background:#FFF8E1;font-weight:bold;color:#E65100;">
+          <input type="text" id="et-pitaya-display" readonly="" style="background:#FFF8E1;font-weight:bold;color:#E65100;">
         </div>
       </div>
     </div>
@@ -123,27 +138,35 @@ textarea { min-height: 70px; resize: vertical; }
         <div class="field">
           <label>pH</label>
           <div class="badge-row">
-            <input type="number" id="ph-val" placeholder="6.0" min="0" max="14" step="0.1" oninput="updateBadge('ph-badge',this.value,5.5,7.0)">
+            <input type="number" id="ph-val" placeholder="6.0" min="0" max="14" step="0.1" oninput="updateBadge(&#39;ph-badge&#39;,this.value,5.5,7.0)">
             <span class="badge ok" id="ph-badge">-</span>
           </div>
         </div>
         <div class="field">
           <label>טמפרטורה (°C)</label>
-          <input type="number" id="temp-val" placeholder="25" min="-5" max="55" step="0.5">
+          <input type="number" id="temp-val" placeholder="אוטומטי" min="-5" max="55" step="0.5">
         </div>
       </div>
     </div>
 
+    <!-- טקטים יומיים - ללא EC -->
     <div class="section">
-      <div class="section-title">💧 טקטים</div>
-      <div id="takts-container"></div>
+      <div class="section-title">💧 טקטים - מים ודשן</div>
+      <div id="takts-container"><div class="takt-card"><div class="takt-title">טקט 1 - פינקי</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-0" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-0" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-0" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 2</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-1" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-1" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-1" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 3</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-2" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-2" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-2" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 4</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-3" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-3" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-3" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 5</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-4" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-4" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-4" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 6</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-5" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-5" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-5" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div><div class="takt-card"><div class="takt-title">טקט 7</div><div class="fields"><div class="field"><label>💧 המלצת השקיה (קוב)</label><input type="text" id="takt-rec-6" readonly="" class="recommended" placeholder="הגדר גודל בהגדרות"></div><div class="field"><label>מים בפועל (מ"ק)</label><input type="number" id="takt-water-6" class="prefilled" placeholder="מים" min="0" step="0.1" value=""></div><div class="field"><label>דשן (ל' לקוב מים)</label><input type="number" id="takt-dose-6" class="prefilled" placeholder="דשן" min="0" step="0.1" value=""></div></div></div></div>
+    </div>
+
+    <!-- מדידת EC שבועית -->
+    <div class="weekly-box">
+      <div class="weekly-box-title">📊 מדידת EC שבועית (ללא שטיפה)</div>
+      <div style="font-size:12px;color:#888;margin-bottom:10px;">מלא רק ביום המדידה השבועית</div>
+      <div id="weekly-ec-container"><div class="fields"><div class="field"><label>טקט 1 - פינקי EC</label><div class="badge-row"><input type="number" id="weekly-ec-0" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-0&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-0">-</span></div></div><div class="field"><label>טקט 2 EC</label><div class="badge-row"><input type="number" id="weekly-ec-1" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-1&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-1">-</span></div></div><div class="field"><label>טקט 3 EC</label><div class="badge-row"><input type="number" id="weekly-ec-2" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-2&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-2">-</span></div></div><div class="field"><label>טקט 4 EC</label><div class="badge-row"><input type="number" id="weekly-ec-3" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-3&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-3">-</span></div></div><div class="field"><label>טקט 5 EC</label><div class="badge-row"><input type="number" id="weekly-ec-4" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-4&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-4">-</span></div></div><div class="field"><label>טקט 6 EC</label><div class="badge-row"><input type="number" id="weekly-ec-5" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-5&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-5">-</span></div></div><div class="field"><label>טקט 7 EC</label><div class="badge-row"><input type="number" id="weekly-ec-6" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(&#39;weekly-ec-badge-6&#39;,this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-6">-</span></div></div></div></div>
     </div>
 
     <div class="section">
       <div class="section-title">📝 תצפיות</div>
       <div class="field" style="margin-bottom:10px;">
         <label>תצפיות מהשדה</label>
-        <textarea id="notes" placeholder="מראה הצמחים, צבע עלים, סימני מחלה, שלב פריחה..."></textarea>
+        <textarea id="notes" placeholder="מראה הצמחים, צבע עלים, פריחה, פירות..."></textarea>
       </div>
       <div class="field">
         <label>פעולות שבוצעו</label>
@@ -165,7 +188,7 @@ textarea { min-height: 70px; resize: vertical; }
     <button class="btn-save" style="margin-bottom:0.5rem;" onclick="toggleSummary()">📋 סיכום יומי</button>
     <div class="summary-box" id="summary-box"></div>
     <button class="btn-secondary" style="margin-bottom:0.5rem;" onclick="exportCSV()">📤 ייצא CSV לאקסל</button>
-    <button class="btn-secondary" style="margin-bottom:1rem;background:#1565C0;" onclick="document.getElementById('import-csv').click()">📥 ייבא CSV</button>
+    <button class="btn-secondary" style="margin-bottom:1rem;" onclick="document.getElementById(&#39;import-csv&#39;).click()">📥 ייבא CSV</button>
     <input type="file" id="import-csv" accept=".csv" style="display:none;" onchange="importCSV(this)">
     <div id="records-list"><div class="empty">אין רישומים עדיין.</div></div>
     <div style="height:1.5rem;"></div>
@@ -174,27 +197,26 @@ textarea { min-height: 70px; resize: vertical; }
   <!-- הגדרות -->
   <div id="tab-settings" style="display:none;">
     <div class="section">
-      <div class="section-title">🌿 נוסחת דשן כללית</div>
+      <div class="section-title">🌿 נוסחת דשן</div>
       <div class="field" style="margin-bottom:10px;">
         <label>סוג דשן</label>
         <input type="text" id="s-fert-type" placeholder="NPK 20-20-20" onchange="saveGeneralSettings()">
       </div>
       <div class="field">
-        <label>נוסחה / הרכב מלא</label>
-        <textarea id="s-fert-formula" placeholder="למשל: NPK 20-20-20 + קלציום 15% + מגנזיום 5%..." style="min-height:80px;" onchange="saveGeneralSettings()"></textarea>
+        <label>נוסחה מלאה</label>
+        <textarea id="s-fert-formula" placeholder="למשל: NPK 20-20-20 + קלציום 15%..." style="min-height:80px;" onchange="saveGeneralSettings()"></textarea>
       </div>
     </div>
-
     <div class="section">
-      <div class="section-title">📏 הגדרות טקטים (קבועות)</div>
-      <div style="font-size:12px;color:#888;margin-bottom:12px;">שם, גודל, מים ודשן - נשמרים כברירת מחדל לכל הזנה</div>
+      <div class="section-title">📏 הגדרות טקטים (שם, גודל, מים ודשן קבועים)</div>
+      <div style="font-size:12px;color:#888;margin-bottom:12px;">נשמר אוטומטית - מופיע כברירת מחדל בכל הזנה</div>
       <div id="takt-settings"></div>
     </div>
     <div style="height:1.5rem;"></div>
   </div>
 </div>
 
-<!-- מודל עריכת רישום -->
+<!-- מודל עריכה -->
 <div class="edit-modal" id="edit-modal">
   <div class="edit-modal-content">
     <div class="edit-modal-title">✏️ עריכת רישום</div>
@@ -215,7 +237,6 @@ var today = new Date();
 document.getElementById('today-date').textContent = today.toLocaleDateString('he-IL',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 document.getElementById('entry-date').value = today.toISOString().split('T')[0];
 
-// אתחול הגדרות
 if (!state.taktSettings) {
   state.taktSettings = [];
   for (var i=0;i<NUM_TAKTS;i++) state.taktSettings.push({name:i===0?'פינקי':'',size:'',water:'',dose:''});
@@ -227,48 +248,90 @@ if (!state.generalSettings) {
 }
 
 renderTakts();
+renderWeeklyEC();
 loadWeather();
 
 function loadState() {
-  try { var s=localStorage.getItem('pitaya_v4'); if(s) return JSON.parse(s); } catch(e){}
-  // העברת נתונים מגרסה קודמת
-  try { var old=localStorage.getItem('pitaya_v3'); if(old) { var o=JSON.parse(old); return {records:o.records||[],taktSettings:o.taktSettings||null,generalSettings:null}; } } catch(e){}
-  return {records:[],taktSettings:null,generalSettings:null};
+  try {
+    var s = localStorage.getItem('pitaya_v5');
+    if (s) return JSON.parse(s);
+    // העברה מגרסה קודמת
+    var old = localStorage.getItem('pitaya_v4');
+    if (old) {
+      var o = JSON.parse(old);
+      return {records: o.records||[], taktSettings: o.taktSettings||null, generalSettings: o.generalSettings||null};
+    }
+  } catch(e) {}
+  return {records:[], taktSettings:null, generalSettings:null};
 }
-function saveState() { try { localStorage.setItem('pitaya_v4',JSON.stringify(state)); } catch(e){} }
-
-// מזג אוויר - שירות פתוח Open-Meteo לאזור בצת (33.04, 35.12)
-function updateETpitaya() {
-  var kc = parseFloat((document.getElementById('growth-stage')||{}).value) || 0.6;
-  var et = window.etValue || 0;
-  var etPitaya = (et * kc).toFixed(2);
-  var el = document.getElementById('et-pitaya-display');
-  if (el) el.value = et > 0 ? etPitaya + ' מ"מ (ET×' + kc + ')' : 'ממתין ל-ET...';
-}
+function saveState() { try { localStorage.setItem('pitaya_v5', JSON.stringify(state)); } catch(e) {} }
 
 function loadWeather() {
   var box = document.getElementById('weather-box');
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=33.04&longitude=35.12&current=temperature_2m,relative_humidity_2m&daily=et0_fao_evapotranspiration&timezone=Asia%2FJerusalem&forecast_days=1')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=33.04&longitude=35.12&current=temperature_2m,relative_humidity_2m,shortwave_radiation&daily=et0_fao_evapotranspiration&timezone=Asia%2FJerusalem&forecast_days=1')
     .then(function(r){return r.json();})
     .then(function(data){
       var c = data.current;
       var etRaw = (data.daily && data.daily.et0_fao_evapotranspiration && data.daily.et0_fao_evapotranspiration[0] != null)
-        ? parseFloat(data.daily.et0_fao_evapotranspiration[0])
-        : null;
+        ? parseFloat(data.daily.et0_fao_evapotranspiration[0]) : null;
       window.etValue = etRaw;
-      var et = etRaw !== null
+      window.humidityValue = Math.round(c.relative_humidity_2m);
+      window.tempAutoValue = Math.round(c.temperature_2m);
+      window.radiationValue = Math.round(c.shortwave_radiation || 0);
+
+      var etDisplay = etRaw !== null
         ? etRaw.toFixed(1) + ' מ"מ'
-        : '<input type="number" id="et-manual" placeholder="הזן ידנית" step="0.1" min="0" style="width:80px;padding:4px;border:1px solid #90CAF9;border-radius:6px;font-size:14px;" oninput="window.etValue=parseFloat(this.value)||0;updateETpitaya();">';
+        : '<span style="font-size:12px;color:#888;">הזן ידנית</span>';
+
       box.innerHTML =
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.temperature_2m)+'°</div><div class="weather-label">טמפרטורה</div></div>'+
         '<div class="weather-item"><div class="weather-val">'+Math.round(c.relative_humidity_2m)+'%</div><div class="weather-label">לחות</div></div>'+
-        '<div class="weather-item"><div class="weather-val" style="font-size:15px;">'+et+'</div><div class="weather-label">התאדות ET</div></div>'+
-        '<div style="font-size:11px;color:#888;width:100%;text-align:left;">📍 אזור בצת</div>';
+        '<div class="weather-item"><div class="weather-val" style="font-size:15px;">'+etDisplay+'</div><div class="weather-label">ET מ"מ</div></div>'+
+        '<div class="weather-item"><div class="weather-val" style="font-size:15px;">'+(c.shortwave_radiation ? Math.round(c.shortwave_radiation) : '-')+'</div><div class="weather-label">קרינה W/m²</div></div>'+
+        '<div style="font-size:10px;color:#888;width:100%;">📍 אזור בצת</div>';
+
+      // עדכן טמפרטורה אוטומטית אם לא הוזנה
+      var tempEl = document.getElementById('temp-val');
+      if (tempEl && !tempEl.value) tempEl.value = Math.round(c.temperature_2m);
+
       if (etRaw !== null) updateETpitaya();
     })
     .catch(function(){
-      box.innerHTML = '<span class="weather-loading">⚠️ לא ניתן לטעון מזג אוויר - בדוק חיבור לאינטרנט</span>';
+      box.innerHTML = '<span style="color:#888;font-size:13px;">⚠️ לא ניתן לטעון מזג אוויר</span>';
     });
+}
+
+function getKC() {
+  var manual = parseFloat((document.getElementById('kc-manual')||{}).value);
+  if (manual && !isNaN(manual)) return manual;
+  return parseFloat((document.getElementById('growth-stage')||{}).value) || 0.6;
+}
+
+function getET() {
+  return window.etManual || window.etValue || 0;
+}
+
+function updateETpitaya() {
+  var kc = getKC();
+  var et = getET();
+  var etPitaya = et > 0 ? parseFloat((et * kc).toFixed(2)) : 0;
+  var el = document.getElementById('et-pitaya-display');
+  if (el) el.value = et > 0 ? etPitaya + ' מ"מ (ET ' + et.toFixed(1) + ' × Kc ' + kc + ')' : 'ממתין ל-ET...';
+  window.etPitayaValue = etPitaya;
+  // עדכן המלצות בטקטים
+  for (var i=0;i<NUM_TAKTS;i++) {
+    var s = state.taktSettings[i] || {size:''};
+    var sizeNum = parseFloat(s.size)||0;
+    var rec = document.getElementById('takt-rec-'+i);
+    if (rec) {
+      if (etPitaya > 0 && sizeNum > 0) {
+        rec.value = (etPitaya * sizeNum / 100).toFixed(2) + ' קוב';
+      } else {
+        rec.value = '';
+        rec.placeholder = sizeNum===0 ? 'הגדר גודל בהגדרות' : 'ממתין ל-ET...';
+      }
+    }
+  }
 }
 
 function renderTakts() {
@@ -276,42 +339,57 @@ function renderTakts() {
   if (!c) return;
   c.innerHTML = '';
   for (var i=0;i<NUM_TAKTS;i++) {
-    var s = state.taktSettings[i] || {name:'',size:'',water:'',dose:''};
-    var label = s.name ? ('טקט '+(i+1)+' - '+s.name) : ('טקט '+(i+1));
-    var sizeInfo = s.size ? (' · '+s.size+' ד\'') : '';
-    var card = document.createElement('div');
-    card.className = 'takt-card';
-    card.innerHTML =
-      '<div class="takt-title">'+label+sizeInfo+'</div>'+
-      '<div class="fields">'+
-        '<div class="field">'+
-          '<label>EC (mS/cm)</label>'+
-          '<div class="badge-row">'+
-            '<input type="number" id="takt-ec-'+i+'" placeholder="1.5" min="0" max="10" step="0.1" oninput="updateBadge(\'takt-ec-badge-'+i+'\',this.value,0.8,2.5)">'+
-            '<span class="badge ok" id="takt-ec-badge-'+i+'">-</span>'+
+    (function(t) {
+      var s = state.taktSettings[t] || {name:'',size:'',water:'',dose:''};
+      var label = s.name ? ('טקט '+(t+1)+' - '+s.name) : ('טקט '+(t+1));
+      var sizeInfo = s.size ? (' · '+s.size+' ד\'') : '';
+      var card = document.createElement('div');
+      card.className = 'takt-card';
+      card.innerHTML =
+        '<div class="takt-title">'+label+sizeInfo+'</div>'+
+        '<div class="fields">'+
+          '<div class="field">'+
+            '<label>💧 המלצת השקיה (קוב)</label>'+
+            '<input type="text" id="takt-rec-'+t+'" readonly class="recommended" placeholder="לפי ET פיטאיה">'+
           '</div>'+
-        '</div>'+
-        '<div class="field">'+
-          '<label>מים (מ"ק)</label>'+
-          '<input type="number" id="takt-water-'+i+'" class="prefilled" placeholder="מים" min="0" step="0.1" value="'+(s.water||'')+'">'+
-        '</div>'+
-        '<div class="field">'+
-          '<label>דשן (ל\' לקוב מים)</label>'+
-          '<input type="number" id="takt-dose-'+i+'" class="prefilled" placeholder="דשן" min="0" step="0.1" value="'+(s.dose||'')+'">'+
-        '</div>'+
-      '</div>';
-    c.appendChild(card);
+          '<div class="field">'+
+            '<label>מים בפועל (מ"ק)</label>'+
+            '<input type="number" id="takt-water-'+t+'" class="prefilled" placeholder="מים" min="0" step="0.1" value="'+(s.water||'')+'">'+
+          '</div>'+
+          '<div class="field">'+
+            '<label>דשן (ל\' לקוב מים)</label>'+
+            '<input type="number" id="takt-dose-'+t+'" class="prefilled" placeholder="דשן" min="0" step="0.1" value="'+(s.dose||'')+'">'+
+          '</div>'+
+        '</div>';
+      c.appendChild(card);
+    })(i);
   }
+  updateETpitaya();
+}
+
+function renderWeeklyEC() {
+  var c = document.getElementById('weekly-ec-container');
+  if (!c) return;
+  c.innerHTML = '';
+  var grid = document.createElement('div');
+  grid.className = 'fields';
+  for (var i=0;i<NUM_TAKTS;i++) {
+    var s = state.taktSettings[i] || {name:''};
+    var label = s.name ? ('טקט '+(i+1)+' - '+s.name) : ('טקט '+(i+1));
+    var field = document.createElement('div');
+    field.className = 'field';
+    field.innerHTML = '<label>'+label+' EC</label><div class="badge-row"><input type="number" id="weekly-ec-'+i+'" placeholder="mS/cm" min="0" max="10" step="0.1" oninput="updateBadge(\'weekly-ec-badge-'+i+'\',this.value,0.8,2.5)"><span class="badge ok" id="weekly-ec-badge-'+i+'">-</span></div>';
+    grid.appendChild(field);
+  }
+  c.appendChild(grid);
 }
 
 function renderTaktSettings() {
   var c = document.getElementById('takt-settings');
   if (!c) return;
-  // טעינת הגדרות כלליות
   var gs = state.generalSettings || {};
   document.getElementById('s-fert-type').value = gs.fertType || '';
   document.getElementById('s-fert-formula').value = gs.fertFormula || '';
-
   c.innerHTML = '';
   for (var i=0;i<NUM_TAKTS;i++) {
     var s = state.taktSettings[i] || {name:'',size:'',water:'',dose:''};
@@ -330,25 +408,17 @@ function renderTaktSettings() {
 }
 
 function saveTaktSetting(i) {
-  var n = document.getElementById('sname-'+i);
-  var sz = document.getElementById('ssize-'+i);
-  var w = document.getElementById('swater-'+i);
-  var d = document.getElementById('sdose-'+i);
-  state.taktSettings[i] = {
-    name: n?n.value:'',
-    size: sz?sz.value:'',
-    water: w?w.value:'',
-    dose: d?d.value:''
-  };
+  var n=document.getElementById('sname-'+i);
+  var sz=document.getElementById('ssize-'+i);
+  var w=document.getElementById('swater-'+i);
+  var d=document.getElementById('sdose-'+i);
+  state.taktSettings[i]={name:n?n.value:'',size:sz?sz.value:'',water:w?w.value:'',dose:d?d.value:''};
   saveState();
   renderTakts();
 }
 
 function saveGeneralSettings() {
-  state.generalSettings = {
-    fertType: document.getElementById('s-fert-type').value,
-    fertFormula: document.getElementById('s-fert-formula').value
-  };
+  state.generalSettings={fertType:document.getElementById('s-fert-type').value,fertFormula:document.getElementById('s-fert-formula').value};
   saveState();
   showToast('נשמר ✓');
 }
@@ -364,28 +434,53 @@ function updateBadge(id,val,low,high) {
 }
 
 function saveRecord() {
+  var kc = getKC();
+  var et = getET();
+  var etPitaya = window.etPitayaValue || 0;
+  var growthStageEl = document.getElementById('growth-stage');
+  var growthStageText = growthStageEl ? growthStageEl.options[growthStageEl.selectedIndex].text : '';
+
+  // בדיקת EC שבועי
+  var weeklyEC = [];
+  var hasWeeklyEC = false;
+  for (var i=0;i<NUM_TAKTS;i++) {
+    var ecEl = document.getElementById('weekly-ec-'+i);
+    var ecVal = ecEl ? ecEl.value : '';
+    weeklyEC.push(ecVal);
+    if (ecVal) hasWeeklyEC = true;
+  }
+
   var takts=[];
   var totalWater=0;
-  for(var i=0;i<NUM_TAKTS;i++){
+  for (var i=0;i<NUM_TAKTS;i++) {
     var s=state.taktSettings[i]||{name:'',size:'',water:'',dose:''};
     var wEl=document.getElementById('takt-water-'+i);
     var w=parseFloat(wEl?wEl.value:'')||0;
     totalWater+=w;
+    var sizeNum=parseFloat(s.size)||0;
+    var recommended=(etPitaya&&sizeNum)?(etPitaya*sizeNum/100).toFixed(2):null;
     takts.push({
-      num:i+1,
-      name:s.name,
-      size:s.size,
-      ec:(document.getElementById('takt-ec-'+i)||{}).value||'',
+      num:i+1, name:s.name, size:s.size,
       water:wEl?wEl.value:'',
-      dose:(document.getElementById('takt-dose-'+i)||{}).value||''
+      dose:(document.getElementById('takt-dose-'+i)||{}).value||'',
+      recommendedWater:recommended,
+      weeklyEC: hasWeeklyEC ? weeklyEC[i] : ''
     });
   }
-  var gs = state.generalSettings || {};
+
+  var gs=state.generalSettings||{};
   var record={
     id:Date.now(),
     date:document.getElementById('entry-date').value,
     ph:document.getElementById('ph-val').value,
-    temp:document.getElementById('temp-val').value,
+    temp:document.getElementById('temp-val').value||(window.tempAutoValue?String(window.tempAutoValue):''),
+    humidity:window.humidityValue?String(window.humidityValue):'',
+    radiation:window.radiationValue?String(window.radiationValue):'',
+    et:et?String(et):'',
+    etPitaya:etPitaya?String(etPitaya):'',
+    kc:String(kc),
+    growthStage:growthStageText,
+    isWeeklyMeasurement:hasWeeklyEC,
     fertType:gs.fertType||'',
     fertFormula:gs.fertFormula||'',
     notes:document.getElementById('notes').value,
@@ -395,69 +490,73 @@ function saveRecord() {
   };
   state.records.unshift(record);
   saveState();
-  showToast('הרישום נשמר ✓');
+  showToast(hasWeeklyEC ? 'רישום שבועי נשמר ✓' : 'הרישום נשמר ✓');
   clearForm();
 }
 
 function clearForm() {
-  ['ph-val','temp-val','notes','actions'].forEach(function(id){
+  ['ph-val','notes','actions','et-manual-input','kc-manual'].forEach(function(id){
     var el=document.getElementById(id); if(el) el.value='';
   });
-  var badge=document.getElementById('ph-badge');
-  if(badge){badge.textContent='-';badge.className='badge ok';}
-  // EC בלבד מתאפס - מים ודשן נשארים מהגדרות
+  // EC שבועי - אפס
   for(var i=0;i<NUM_TAKTS;i++){
-    var ec=document.getElementById('takt-ec-'+i);
-    if(ec) ec.value='';
-    var b=document.getElementById('takt-ec-badge-'+i);
+    var wec=document.getElementById('weekly-ec-'+i);
+    if(wec) wec.value='';
+    var b=document.getElementById('weekly-ec-badge-'+i);
     if(b){b.textContent='-';b.className='badge ok';}
   }
+  // טמפרטורה - אוטומטית
+  var tempEl=document.getElementById('temp-val');
+  if(tempEl&&window.tempAutoValue) tempEl.value=window.tempAutoValue;
+  // ET ידני - אפס
+  window.etManual = 0;
+  // מים ודשן - נשמרים מהגדרות (לא מתאפסים!)
+  renderTakts();
+  updateETpitaya();
 }
 
-// עריכת רישום
 function openEdit(id) {
-  var rec = state.records.find(function(r){return r.id===id;});
-  if (!rec) return;
-  editingRecordId = id;
-  var html = '<div class="field" style="margin-bottom:10px;"><label>תאריך</label><input type="date" id="edit-date" value="'+rec.date+'"></div>'+
+  var rec=state.records.find(function(r){return r.id===id;});
+  if(!rec) return;
+  editingRecordId=id;
+  var html='<div class="field" style="margin-bottom:10px;"><label>תאריך</label><input type="date" id="edit-date" value="'+rec.date+'"></div>'+
     '<div class="fields" style="margin-bottom:10px;">'+
-      '<div class="field"><label>pH</label><input type="number" id="edit-ph" value="'+rec.ph+'" step="0.1"></div>'+
-      '<div class="field"><label>טמפרטורה</label><input type="number" id="edit-temp" value="'+rec.temp+'"></div>'+
+      '<div class="field"><label>pH</label><input type="number" id="edit-ph" value="'+(rec.ph||'')+'" step="0.1"></div>'+
+      '<div class="field"><label>טמפרטורה</label><input type="number" id="edit-temp" value="'+(rec.temp||'')+'"></div>'+
     '</div>';
   (rec.takts||[]).forEach(function(t){
-    var lbl = t.name ? 'טקט '+t.num+' - '+t.name : 'טקט '+t.num;
-    html += '<div style="background:#f4f9f0;border-radius:8px;padding:10px;margin-bottom:8px;">'+
+    var lbl=t.name?'טקט '+t.num+' - '+t.name:'טקט '+t.num;
+    html+='<div style="background:#f4f9f0;border-radius:8px;padding:10px;margin-bottom:8px;">'+
       '<div style="font-weight:bold;color:#3B6D11;margin-bottom:8px;">'+lbl+'</div>'+
       '<div class="fields">'+
-        '<div class="field"><label>EC</label><input type="number" id="edit-ec-'+t.num+'" value="'+t.ec+'" step="0.1"></div>'+
-        '<div class="field"><label>מים (מ"ק)</label><input type="number" id="edit-water-'+t.num+'" value="'+t.water+'" step="0.1"></div>'+
-        '<div class="field"><label>דשן (ל\'/קוב)</label><input type="number" id="edit-dose-'+t.num+'" value="'+t.dose+'" step="0.1"></div>'+
-      '</div>'+
+        '<div class="field"><label>מים (מ"ק)</label><input type="number" id="edit-water-'+t.num+'" value="'+(t.water||'')+'" step="0.1"></div>'+
+        '<div class="field"><label>דשן (ל\'/קוב)</label><input type="number" id="edit-dose-'+t.num+'" value="'+(t.dose||'')+'" step="0.1"></div>'+
+        (t.weeklyEC?'<div class="field"><label>EC שבועי</label><input type="number" id="edit-wec-'+t.num+'" value="'+(t.weeklyEC||'')+'" step="0.1"></div>':'')+'</div>'+
     '</div>';
   });
-  html += '<div class="field" style="margin-top:10px;"><label>תצפיות</label><textarea id="edit-notes">'+rec.notes+'</textarea></div>'+
-    '<div class="field" style="margin-top:10px;"><label>פעולות</label><textarea id="edit-actions" style="min-height:60px;">'+rec.actions+'</textarea></div>';
-  document.getElementById('edit-modal-body').innerHTML = html;
-  document.getElementById('edit-modal').style.display = 'block';
+  html+='<div class="field" style="margin-top:10px;"><label>תצפיות</label><textarea id="edit-notes">'+(rec.notes||'')+'</textarea></div>'+
+    '<div class="field" style="margin-top:10px;"><label>פעולות</label><textarea id="edit-actions" style="min-height:60px;">'+(rec.actions||'')+'</textarea></div>';
+  document.getElementById('edit-modal-body').innerHTML=html;
+  document.getElementById('edit-modal').style.display='block';
 }
 
 function saveEdit() {
-  var idx = state.records.findIndex(function(r){return r.id===editingRecordId;});
-  if (idx<0) return;
-  var rec = state.records[idx];
-  rec.date = document.getElementById('edit-date').value;
-  rec.ph = document.getElementById('edit-ph').value;
-  rec.temp = document.getElementById('edit-temp').value;
-  rec.notes = document.getElementById('edit-notes').value;
-  rec.actions = document.getElementById('edit-actions').value;
+  var idx=state.records.findIndex(function(r){return r.id===editingRecordId;});
+  if(idx<0) return;
+  var rec=state.records[idx];
+  rec.date=document.getElementById('edit-date').value;
+  rec.ph=document.getElementById('edit-ph').value;
+  rec.temp=document.getElementById('edit-temp').value;
+  rec.notes=document.getElementById('edit-notes').value;
+  rec.actions=document.getElementById('edit-actions').value;
   var totalWater=0;
   (rec.takts||[]).forEach(function(t){
-    var ec=document.getElementById('edit-ec-'+t.num);
     var w=document.getElementById('edit-water-'+t.num);
     var d=document.getElementById('edit-dose-'+t.num);
-    if(ec) t.ec=ec.value;
+    var wec=document.getElementById('edit-wec-'+t.num);
     if(w){t.water=w.value;totalWater+=parseFloat(w.value)||0;}
     if(d) t.dose=d.value;
+    if(wec) t.weeklyEC=wec.value;
   });
   rec.totalWater=totalWater.toFixed(1);
   saveState();
@@ -466,10 +565,7 @@ function saveEdit() {
   showToast('הרישום עודכן ✓');
 }
 
-function closeEdit() {
-  document.getElementById('edit-modal').style.display='none';
-  editingRecordId=null;
-}
+function closeEdit(){document.getElementById('edit-modal').style.display='none';editingRecordId=null;}
 
 function toggleSummary() {
   var box=document.getElementById('summary-box');
@@ -480,9 +576,10 @@ function toggleSummary() {
   var html='<div style="font-weight:bold;color:#3B6D11;font-size:15px;margin-bottom:10px;">📋 סיכום - '+new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long'})+'</div>';
   todayRecs.forEach(function(r){
     if(r.ph) html+='<div class="summary-row">pH: '+r.ph+'</div>';
-    (r.takts||[]).filter(function(t){return t.ec||t.water;}).forEach(function(t){
+    if(r.et) html+='<div class="summary-row">ET: '+r.et+' מ"מ | ET פיטאיה: '+r.etPitaya+' מ"מ | Kc: '+r.kc+'</div>';
+    (r.takts||[]).filter(function(t){return t.water;}).forEach(function(t){
       var lbl=t.name?t.num+'. '+t.name:'טקט '+t.num;
-      var vals=[t.water?'מים: '+t.water+' מ"ק':'',t.ec?'EC: '+t.ec:'',t.dose?'דשן: '+t.dose+' ל\'/קוב':''].filter(Boolean).join(' | ');
+      var vals=[t.water?'מים: '+t.water+' מ"ק':'',t.recommendedWater?'המלצה: '+t.recommendedWater+' קוב':'',t.dose?'דשן: '+t.dose+' ל\'/קוב':'',t.weeklyEC?'EC: '+t.weeklyEC:''].filter(Boolean).join(' | ');
       html+='<div class="summary-row"><strong>'+lbl+'</strong> — '+vals+'</div>';
     });
     if(r.notes) html+='<div class="summary-row" style="color:#777;font-style:italic;">'+r.notes+'</div>';
@@ -491,54 +588,11 @@ function toggleSummary() {
   box.style.display='block';
 }
 
-function importCSV(input) {
-  var file = input.files[0];
-  if (!file) return;
-  var reader = new FileReader();
-  reader.onload = function(e) {
-    var lines = e.target.result.split('\n');
-    var imported = {};
-    for (var i=1;i<lines.length;i++) {
-      var cols = lines[i].match(/"([^"]*)"/g);
-      if (!cols || cols.length < 10) continue;
-      var clean = cols.map(function(c){return c.replace(/"/g,'');});
-      var date=clean[0], ph=clean[1], temp=clean[2], fertType=clean[3], fertFormula=clean[4];
-      var taktNum=clean[5], taktName=clean[6], taktSize=clean[7], taktWater=clean[8], taktEC=clean[9], taktDose=clean[10];
-      var notes=clean[11]||'', actions=clean[12]||'';
-      var key = date+'_'+ph;
-      if (!imported[key]) {
-        imported[key] = {
-          id: Date.now()+Math.random(),
-          date:date, ph:ph, temp:temp, fertType:fertType, fertFormula:fertFormula,
-          notes:notes, actions:actions, takts:[], totalWater:0
-        };
-      }
-      imported[key].takts.push({num:parseInt(taktNum)||1,name:taktName,size:taktSize,water:taktWater,ec:taktEC,dose:taktDose});
-      imported[key].totalWater += parseFloat(taktWater)||0;
-    }
-    var newRecords = Object.values(imported).map(function(r){
-      r.totalWater = r.totalWater.toFixed(1);
-      r.takts.sort(function(a,b){return a.num-b.num;});
-      return r;
-    });
-    // מיזוג עם נתונים קיימים - מניעת כפילויות לפי תאריך
-    var existingDates = state.records.map(function(r){return r.date;});
-    var toAdd = newRecords.filter(function(r){return existingDates.indexOf(r.date)<0;});
-    state.records = state.records.concat(toAdd);
-    state.records.sort(function(a,b){return b.date.localeCompare(a.date);});
-    saveState();
-    renderRecords();
-    showToast('יובאו '+toAdd.length+' רישומים ✓');
-    input.value='';
-  };
-  reader.readAsText(file, 'UTF-8');
-}
-
 function exportCSV() {
-  var rows=[['תאריך','pH','טמפרטורה','סוג דשן','נוסחה','טקט','שם','גודל','מים מ"ק','EC','דשן ל/קוב','תצפיות','פעולות']];
+  var rows=[['תאריך','pH','טמפרטורה','לחות %','קרינה W/m²','ET מ"מ','ET פיטאיה מ"מ','Kc','שלב גידול','מדידה שבועית','סוג דשן','נוסחה','טקט','שם','גודל דונם','מים קוב','המלצה קוב','דשן ל/קוב','EC שבועי','תצפיות','פעולות']];
   state.records.forEach(function(r){
     (r.takts||[]).forEach(function(t){
-      rows.push([r.date,r.ph,r.temp,r.fertType,r.fertFormula,t.num,t.name,t.size,t.water,t.ec,t.dose,r.notes,r.actions]);
+      rows.push([r.date,r.ph,r.temp,r.humidity||'',r.radiation||'',r.et||'',r.etPitaya||'',r.kc||'',r.growthStage||'',r.isWeeklyMeasurement?'כן':'לא',r.fertType,r.fertFormula,t.num,t.name,t.size,t.water,t.recommendedWater||'',t.dose,t.weeklyEC||'',r.notes,r.actions]);
     });
   });
   var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){return '"'+(c||'')+'"';}).join(',');}).join('\n');
@@ -547,6 +601,40 @@ function exportCSV() {
   var a=document.createElement('a');
   a.href=url;a.download='pitaya_'+new Date().toISOString().split('T')[0]+'.csv';a.click();
   showToast('הקובץ הורד ✓');
+}
+
+function importCSV(input) {
+  var file=input.files[0];
+  if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var lines=e.target.result.split('\n');
+    var imported={};
+    for(var i=1;i<lines.length;i++){
+      var cols=lines[i].match(/"([^"]*)"/g);
+      if(!cols||cols.length<10) continue;
+      var clean=cols.map(function(c){return c.replace(/"/g,'');});
+      var date=clean[0],ph=clean[1],temp=clean[2];
+      var taktNum=clean[12],taktName=clean[13],taktSize=clean[14],taktWater=clean[15],taktRec=clean[16],taktDose=clean[17],taktEC=clean[18];
+      var notes=clean[19]||'',actions=clean[20]||'';
+      var key=date+'_'+ph;
+      if(!imported[key]){
+        imported[key]={id:Date.now()+Math.random(),date:date,ph:ph,temp:temp,notes:notes,actions:actions,takts:[],totalWater:0};
+      }
+      imported[key].takts.push({num:parseInt(taktNum)||1,name:taktName,size:taktSize,water:taktWater,recommendedWater:taktRec,dose:taktDose,weeklyEC:taktEC});
+      imported[key].totalWater+=parseFloat(taktWater)||0;
+    }
+    var newRecords=Object.values(imported).map(function(r){r.totalWater=r.totalWater.toFixed(1);r.takts.sort(function(a,b){return a.num-b.num;});return r;});
+    var existingDates=state.records.map(function(r){return r.date;});
+    var toAdd=newRecords.filter(function(r){return existingDates.indexOf(r.date)<0;});
+    state.records=state.records.concat(toAdd);
+    state.records.sort(function(a,b){return b.date.localeCompare(a.date);});
+    saveState();
+    renderRecords();
+    showToast('יובאו '+toAdd.length+' רישומים ✓');
+    input.value='';
+  };
+  reader.readAsText(file,'UTF-8');
 }
 
 function switchTab(tab) {
@@ -581,21 +669,24 @@ function renderRecords() {
   document.getElementById('stat-water').textContent=totalW;
   list.innerHTML=state.records.map(function(r){
     var d=new Date(r.date).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'});
-    var taktRows=(r.takts||[]).filter(function(t){return t.water||t.ec;}).map(function(t){
+    var taktRows=(r.takts||[]).filter(function(t){return t.water;}).map(function(t){
       var lbl=t.name?t.num+'. '+t.name:'טקט '+t.num;
-      var vals=[t.water?t.water+' מ"ק':'',t.ec?'EC '+t.ec:'',t.dose?t.dose+' ל\'/קוב':''].filter(Boolean).join(' · ');
+      var vals=[t.water?t.water+' מ"ק':'',t.recommendedWater?'המלצה: '+t.recommendedWater+' קוב':'',t.weeklyEC?'EC: '+t.weeklyEC:''].filter(Boolean).join(' · ');
       return '<div class="record-takt">'+lbl+': '+vals+'</div>';
     }).join('');
-    return '<div class="record-card">'+
+    var isWeekly=r.isWeeklyMeasurement;
+    return '<div class="record-card'+(isWeekly?' weekly':'')+'">'+
       '<div class="record-meta">'+
-        '<span>'+d+(r.ph?' · pH '+r.ph:'')+(r.totalWater?' · '+r.totalWater+' מ"ק':'')+'</span>'+
+        '<span>'+d+(r.ph?' · pH '+r.ph:'')+(r.totalWater?' · '+r.totalWater+' מ"ק':'')+(isWeekly?' · 📊 שבועי':'')+'</span>'+
         '<button class="btn-sm btn-blue" onclick="openEdit('+r.id+')">✏️ תקן</button>'+
       '</div>'+
+      (r.et?'<div style="font-size:12px;color:#E65100;margin-bottom:4px;">ET: '+r.et+' | ET פיטאיה: '+r.etPitaya+' | Kc: '+r.kc+'</div>':'')+
       taktRows+
       (r.notes?'<div class="record-notes">'+r.notes.substring(0,80)+'</div>':'')+
       '</div>';
   }).join('');
 }
 </script>
-</body>
-</html>
+
+
+</body></html>
